@@ -1,2 +1,10 @@
 title: Awesome Bangla Parenting
 subtitle: বাংলা ভাষায় প্যারেন্টিং রিলেটেড কনটেন্ট
+
+# Listed in full because older Jekyll versions replace the default excludes
+exclude:
+  - CLAUDE.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
