@@ -12,15 +12,16 @@
   <meta property="og:title" content="{{ site.title }}">
   <meta property="og:description" content="{{ site.subtitle }}">
   <meta property="og:url" content="https://parenting.mdminhazulhaque.io/">
-  <meta property="og:image" content="https://parenting.mdminhazulhaque.io/apple-touch-icon.png">
-  <meta property="og:image:width" content="618">
-  <meta property="og:image:height" content="618">
+  <meta property="og:image" content="https://parenting.mdminhazulhaque.io/og-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ site.title }}">
 
   <!-- Twitter -->
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ site.title }}">
   <meta name="twitter:description" content="{{ site.subtitle }}">
-  <meta name="twitter:image" content="https://parenting.mdminhazulhaque.io/apple-touch-icon.png">
+  <meta name="twitter:image" content="https://parenting.mdminhazulhaque.io/og-banner.png">
 
   <link rel="icon" type="image/x-icon" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -104,8 +105,13 @@
           <div class="category-content">
             {% assign contents = category[1] %}
             {% for content in contents %}
+            {% comment %} "Name | Detail" (also " - ", " :: ", " • ") renders as two lines {% endcomment %}
+            {% assign parts = content[0] | replace: " :: ", " | " | replace: " • ", " | " | replace: " - ", " | " | split: " | " %}
             <a href="{{ content[1] }}" target="_blank" rel="noopener" class="resource-link">
-              <span>{{ content[0] }}</span>
+              <span class="resource-text">
+                <span class="resource-name">{{ parts[0] }}</span>
+                {% if parts[1] %}<span class="resource-detail">{{ parts[1] }}</span>{% endif %}
+              </span>
               <i class="bi bi-arrow-up-right icon-external"></i>
             </a>
             {% endfor %}
@@ -126,12 +132,16 @@
     document.addEventListener('DOMContentLoaded', function () {
       var grid = document.querySelector('.grid');
       if (grid && typeof Masonry !== 'undefined') {
-        new Masonry(grid, {
+        var masonry = new Masonry(grid, {
           percentPosition: true,
           itemSelector: '.grid-item',
           columnWidth: '.grid-sizer',
           gutter: 24
         });
+        // Web fonts change text height, so lay out again once they load
+        if (document.fonts) {
+          document.fonts.ready.then(function () { masonry.layout(); });
+        }
       }
     });
   </script>

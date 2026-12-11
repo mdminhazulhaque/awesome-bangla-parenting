@@ -26,6 +26,8 @@
   --honey: #dcc07b;
   --honey-deep: #c4a55e;
   --honey-light: #f2ebd0;
+  --coral: #e59a86;
+  --coral-light: #f8d8cf;
 
   /* Semantic */
   --text-primary: #3d3832;
@@ -191,6 +193,7 @@ a {
   max-width: 520px;
   margin: 0 auto;
   line-height: 1.8;
+  text-wrap: balance;
 }
 
 .hero-decoration {
@@ -293,6 +296,7 @@ main.container {
 .grid-item:nth-child(5) .category-card { animation-delay: 0.32s; }
 .grid-item:nth-child(6) .category-card { animation-delay: 0.40s; }
 .grid-item:nth-child(7) .category-card { animation-delay: 0.48s; }
+.grid-item:nth-child(8) .category-card { animation-delay: 0.56s; }
 
 /* Category Headers — each gets its own garden color */
 
@@ -348,6 +352,11 @@ main.container {
 .grid-item:nth-child(7) .category-header {
   background: var(--honey-light);
   color: #6b5a30;
+}
+
+.grid-item:nth-child(8) .category-header {
+  background: var(--coral-light);
+  color: #8a4f40;
 }
 
 /* ---- Resource Links ---- */
@@ -413,9 +422,23 @@ main.container {
 .grid-item:nth-child(7) .resource-link::before { background: var(--honey); }
 .grid-item:nth-child(7) .resource-link:hover { background: rgba(220, 192, 123, 0.08); }
 
-.resource-link span {
+.grid-item:nth-child(8) .resource-link::before { background: var(--coral); }
+.grid-item:nth-child(8) .resource-link:hover { background: rgba(229, 154, 134, 0.08); }
+
+.resource-text {
   flex: 1;
+  min-width: 0;
   line-height: 1.5;
+}
+
+.resource-name,
+.resource-detail {
+  display: block;
+}
+
+.resource-detail {
+  font-size: 0.85em;
+  color: var(--text-secondary);
 }
 
 .icon-external {
